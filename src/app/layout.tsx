@@ -32,17 +32,17 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <WorkspaceProvider>
-          <Suspense
-            fallback={
-              <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
-                Loading JobFlow...
-              </div>
-            }
-          >
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
+              Loading JobFlow...
+            </div>
+          }
+        >
+          <WorkspaceProvider>
             <AppShell>{children}</AppShell>
-          </Suspense>
-        </WorkspaceProvider>
+          </WorkspaceProvider>
+        </Suspense>
       </body>
     </html>
   );

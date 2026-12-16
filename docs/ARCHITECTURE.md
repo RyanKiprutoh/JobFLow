@@ -1,7 +1,66 @@
 # JobFlow — System Architecture
 
-> **Document Status:** Proposed technical architecture (created 2026-12-16).
-> **Note:** No application code, database tables or cloud services have been initialised yet. All choices below are **proposals** for review before Phase 2 implementation begins.
+> **Document Status:** Updated with actual implemented application foundation (2026-12-16).
+> **Current State:** Next.js 16 + TypeScript + Tailwind CSS v4 + shadcn/ui application foundation is installed and verified locally with a clean browser-backed workspace store (`src/core/store.tsx`). Supabase Auth, PostgreSQL tables, RLS policies and Vercel deployment are **not** connected yet and are the next integration milestone.
+
+---
+
+## 0. Actual Installed Foundation (Verified 2026-12-16)
+
+### Installed Technologies & Versions
+- **Framework:** `next@16.5.2` (App Router, Turbopack, Cache Components)
+- **UI Library:** `react@19.3.1`, `react-dom@19.3.1`
+- **Language:** `typescript@^5` (`strict: true`, path alias `@/*` → `./src/*`)
+- **Styling:** `tailwindcss@4.3.3`, `@tailwindcss/turbopack@4.3.3`, `tw-animate-css@^1.5.0`
+- **Component System:** `shadcn@4.24.1` (`base-nova` style backed by `@base-ui/react@^1.9.0`), `class-variance-authority`, `lucide-react@^1.93.0`
+- **Validation:** `zod@^4.6.7`
+- **Linting:** `eslint@^10`, `eslint-config-next@16.5.2`
+
+### Actual Repository Structure
+```text
+JobFLow/
+├── docs/                                # Architecture, product, DB, testing & decision docs
+├── src/
+│   ├── app/                             # Next.js App Router pages & layouts
+│   │   ├── globals.css                  # Tailwind v4 tokens, emerald/slate theme & @media print PDF rules
+│   │   ├── layout.tsx                   # Root layout, Geist fonts, WorkspaceProvider & Suspense AppShell
+│   │   ├── page.tsx                     # Overview Dashboard (KES KPIs, unpaid balances, recent quotes/jobs)
+│   │   ├── quotes/
+│   │   │   ├── page.tsx                 # Quotes list, status tabs, search & WhatsApp/approval actions
+│   │   │   ├── new/page.tsx             # 60-second Quote Builder (Price List picker, 0%/16% VAT, inline customer add)
+│   │   │   └── [id]/page.tsx            # Branded Quote detail, Print/Save PDF, WhatsApp & client link controls
+│   │   ├── q/[id]/page.tsx              # Standalone mobile-first Client Quote & 1-tap Approval page
+│   │   ├── jobs/page.tsx                # Active Jobs board, status updates, job notes & balance actions
+│   │   ├── payments/page.tsx            # "Who Owes Me Money?" ledger, M-Pesa recording & WhatsApp reminders
+│   │   ├── customers/page.tsx           # Searchable customer directory with owed balances
+│   │   ├── catalogue/page.tsx           # Reusable KES Price List (services & products)
+│   │   └── settings/page.tsx            # Business branding, logo upload, M-Pesa Till/Paybill, VAT & demo mode
+│   ├── components/
+│   │   ├── layout/app-shell.tsx         # Responsive desktop sidebar + mobile header/bottom nav
+│   │   ├── branded-quote-sheet.tsx      # Printable A4 branded KES quotation sheet with M-Pesa box
+│   │   ├── record-payment-dialog.tsx    # Reusable M-Pesa/Bank/Cash payment modal
+│   │   ├── status-badge.tsx             # Consistent semantic badges for Quote/Job/Payment states
+│   │   └── ui/                          # Curated shadcn/ui components (12 files)
+│   ├── core/
+│   │   ├── types.ts                     # Strict TypeScript models & Zod validation schemas
+│   │   ├── money.ts                     # Exact integer-cent KES arithmetic & date/balance helpers
+│   │   ├── whatsapp.ts                  # Kenyan phone normalisation (254...) & wa.me quote/reminder builders
+│   │   ├── demo-data.ts                 # Default empty workspace + optional 1-click Kenyan demo dataset
+│   │   └── store.tsx                    # React 19 useSyncExternalStore browser persistence layer
+│   └── lib/
+│       └── utils.ts                     # shadcn utility helper
+├── components.json                      # Official shadcn/ui CLI configuration
+├── next.config.ts                       # Next.js 16 + Turbopack + Tailwind config
+├── tsconfig.json                        # Strict TypeScript compiler settings
+└── package.json                         # Scripts: dev, build, start, lint, typecheck
+```
+
+### Safe Path to Supabase Integration (Next Milestone)
+Because all UI screens interact cleanly through `src/core/store.tsx` and validated `src/core/types.ts` contracts, connecting Supabase next requires four structured steps (none executed yet):
+1. **Create a Supabase project** (owner creates account/project and supplies `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in gitignored `.env.local`).
+2. **Install `@supabase/supabase-js` and `@supabase/ssr`** and create typed server/browser clients under `src/core/supabase/`.
+3. **Apply versioned SQL migrations** for `organisations`, `organisation_memberships`, `customers`, `catalogue_items`, `quotations`, `quotation_items`, `jobs`, `job_notes`, and `payments` — with PostgreSQL **Row Level Security (RLS)** enabled on every table plus a secure token-scoped read/approve policy for `/q/[id]` client approval links.
+4. **Replace `localStorage` mutations with authenticated Next.js Server Actions** and verify with automated multi-tenant isolation tests before deploying to Vercel.
 
 ---
 

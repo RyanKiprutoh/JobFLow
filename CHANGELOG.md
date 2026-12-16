@@ -2,11 +2,22 @@
 
 All notable project milestones for **JobFlow** are recorded in this file.
 
-> **Note:** JobFlow is currently in the **pre-code planning, discovery and architecture phase**. No application code, dependencies, database migrations or deployments have been created yet.
+> **Note:** JobFlow now has a verified local **Next.js 16 + TypeScript + Tailwind CSS v4 + shadcn/ui** application foundation and working Kenya (`KES`) MVP shell backed by local browser storage. Supabase Auth, PostgreSQL RLS and Vercel deployment are planned for the next milestone.
 
 ---
 
 ## [Unreleased] — 2026-12-16
+
+### Application Foundation & Working KES MVP Shell
+- Initialised Next.js `16.5.2` (App Router, TypeScript strict, Tailwind CSS `4.3.3`, Turbopack, ESLint) directly in the repository root while preserving all existing documentation.
+- Installed and configured official `shadcn/ui` (`base-nova` / `@base-ui/react`, `lucide-react`) with 12 core UI components (`button`, `card`, `input`, `label`, `dialog`, `dropdown-menu`, `table`, `badge`, `textarea`, `select`, `tabs`, `separator`) plus `zod` for input validation.
+- Implemented the focused Option 1 Kenya (`KES`) product foundation:
+  - Exact integer-cent Kenyan Shilling arithmetic (`src/core/money.ts`) and Kenyan WhatsApp (`+254`) message/reminder builders (`src/core/whatsapp.ts`).
+  - React 19 `useSyncExternalStore` local persistence store (`src/core/store.tsx`) with honest empty states and an optional 1-click **Load Sample Kenyan Business** demo workspace.
+  - Responsive desktop sidebar + mobile bottom navigation shell (`src/components/layout/app-shell.tsx`).
+  - Full core screens: Overview Dashboard (`/`), 60-Second Quote Builder (`/quotes/new`), Quotes List (`/quotes`), Branded Printable PDF Quote Detail (`/quotes/[id]`), Public Client Approval Page (`/q/[id]`), Active Jobs (`/jobs`), Payments & Balances Ledger (`/payments`), Customers (`/customers`), Price List (`/catalogue`), and Workspace Settings with M-Pesa Till/Paybill details (`/settings`).
+- Verified locally: `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build` (12/12 routes), and live dev server HTTP `200` checks across all main routes.
+- Updated `README.md`, `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` to match the verified implementation.
 
 ### Documentation Reset & Product Definition
 - Conducted full audit of existing workspace files, empty documentation placeholders and Git repository state.

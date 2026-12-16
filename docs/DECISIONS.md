@@ -15,6 +15,9 @@
 | **DEC-004** | 2026-12-16 | **Security & multi-tenancy as foundational requirements** | Organisation-level data isolation (PostgreSQL Row Level Security), server-side authorisation and strict secret hygiene are mandatory from the start, never added after launch. |
 | **DEC-005** | 2026-12-16 | **AI deferred out of initial core release** | AI capabilities are not required for MVP. Any future AI feature affecting customer communications, quotes or financial data must require human review. |
 | **DEC-006** | 2026-12-16 | **Incremental, understandable development** | Development will proceed in small, reviewable vertical slices with clear plain-language explanations so the project owner understands, governs and can sustainably evolve the system. |
+| **DEC-007** | 2026-12-16 | **Focused MVP Pivot (Option 1): 60-Second Quote, WhatsApp Client Approval, Active Jobs & Balance Tracker** | Owner approved pivoting v1 away from a heavy multi-module ERP into a sharp, reusable, industry-agnostic workflow ("Create branded quote in 60s → Send PDF/approval link on WhatsApp → Auto-convert to Active Job → Track deposits & unpaid balances") designed to reach initial paying customers faster via Setup + Monthly Hosting. |
+| **DEC-008** | 2026-12-16 | **Primary Launch Market & Currency: Kenya (`KES` / `KSh`)** | Owner confirmed starting with Kenyan Shillings (`KES`) for Kenyan small and medium-sized businesses, including native support for `0% / 16%` VAT toggles, M-Pesa Paybill/Till/Send Money instructions, M-Pesa receipt codes, and Kenyan WhatsApp (`+254`) messaging links. |
+| **DEC-009** | 2026-12-16 | **Root-Level Next.js 16 + Tailwind v4 + shadcn/ui Foundation Confirmed** | Installed Next.js `16.5.2`, React `19.3.1`, TypeScript (strict), Tailwind CSS `4.3.3`, shadcn/ui (`base-nova` / `@base-ui/react`) and Zod directly in the repository root while preserving all documentation without nested duplicate folders. |
 
 ---
 
